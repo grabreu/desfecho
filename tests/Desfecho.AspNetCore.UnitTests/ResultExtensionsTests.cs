@@ -1,9 +1,13 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Shouldly;
+
 namespace Desfecho.AspNetCore.UnitTests;
 
 public class ResultExtensionsTests
 {
     [Fact]
-    public void ToOk_WithSuccessfulResult_ReturnsOkWithValue()
+    public void ToOkReturnsOkWithTheValueForASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -18,7 +22,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToOk_WithErrorResult_ReturnsProblem()
+    public void ToOkReturnsProblemForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -32,7 +36,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToOk_WithTaskOfSuccessfulResult_ReturnsOkWithValue()
+    public async Task ToOkReturnsOkWithTheValueForATaskOfASuccessfulResult()
     {
         // Arrange
         var result = Task.FromResult<Result<string>>("value");
@@ -45,7 +49,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToCreated_WithSuccessfulResult_ReturnsCreatedWithLocationAndValue()
+    public void ToCreatedReturnsCreatedWithTheLocationAndValueForASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -61,7 +65,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToCreated_WithErrorResult_ReturnsProblem()
+    public void ToCreatedReturnsProblemForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.Conflict("Todo item already exists.");
@@ -75,7 +79,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToCreated_WithTaskOfSuccessfulResult_ReturnsCreated()
+    public async Task ToCreatedReturnsCreatedForATaskOfASuccessfulResult()
     {
         // Arrange
         var result = Task.FromResult<Result<string>>("value");
@@ -88,7 +92,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToNoContent_WithSuccessfulResult_ReturnsNoContent()
+    public void ToNoContentReturnsNoContentForASuccessfulResult()
     {
         // Act
         var apiResult = Result.Success().ToNoContent();
@@ -99,7 +103,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToNoContent_WithSuccessfulResultOfValue_ReturnsNoContent()
+    public void ToNoContentReturnsNoContentForASuccessfulResultOfAValue()
     {
         // Arrange
         Result<string> result = "value";
@@ -112,7 +116,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public void ToNoContent_WithErrorResult_ReturnsProblem()
+    public void ToNoContentReturnsProblemForAnErrorResult()
     {
         // Arrange
         Result result = Result.Invalid("Name", "Name is required.");
@@ -126,7 +130,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToNoContent_WithTaskOfResult_ReturnsNoContent()
+    public async Task ToNoContentReturnsNoContentForATaskOfAResult()
     {
         // Arrange
         var result = Task.FromResult(Result.Success());
@@ -139,7 +143,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToNoContent_WithTaskOfResultOfValue_ReturnsNoContent()
+    public async Task ToNoContentReturnsNoContentForATaskOfAResultOfAValue()
     {
         // Arrange
         var result = Task.FromResult<Result<string>>("value");
@@ -152,7 +156,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToOk_WithValueTaskOfSuccessfulResult_ReturnsOkWithValue()
+    public async Task ToOkReturnsOkWithTheValueForAValueTaskOfASuccessfulResult()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>("value");
@@ -165,7 +169,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToOk_WithValueTaskOfErrorResult_ReturnsProblem()
+    public async Task ToOkReturnsProblemForAValueTaskOfAnErrorResult()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>(Result.NotFound("Todo item was not found."));
@@ -178,7 +182,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToCreated_WithValueTaskOfSuccessfulResult_ReturnsCreated()
+    public async Task ToCreatedReturnsCreatedForAValueTaskOfASuccessfulResult()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>("value");
@@ -191,7 +195,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToNoContent_WithValueTaskOfResult_ReturnsNoContent()
+    public async Task ToNoContentReturnsNoContentForAValueTaskOfAResult()
     {
         // Arrange
         var result = ValueTask.FromResult(Result.Success());
@@ -204,7 +208,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task ToNoContent_WithValueTaskOfResultOfValue_ReturnsNoContent()
+    public async Task ToNoContentReturnsNoContentForAValueTaskOfAResultOfAValue()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>("value");
@@ -217,7 +221,7 @@ public class ResultExtensionsTests
     }
 
     [Fact]
-    public async Task Map_ThenToOk_WithValueTaskOfSuccessfulResult_ReturnsOkWithMappedValue()
+    public async Task MapThenToOkReturnsOkWithTheMappedValueForAValueTask()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>("value");

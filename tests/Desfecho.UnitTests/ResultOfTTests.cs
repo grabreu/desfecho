@@ -1,9 +1,11 @@
+using Shouldly;
+
 namespace Desfecho.UnitTests;
 
 public class ResultOfTTests
 {
     [Fact]
-    public void FromValue_WithValue_CreatesSuccessfulResult()
+    public void FromValueCreatesASuccessfulResult()
     {
         // Act
         Result<string> result = "value";
@@ -15,7 +17,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Success_WithValue_CreatesSuccessfulResult()
+    public void SuccessWithAValueCreatesASuccessfulResult()
     {
         // Act
         var result = Result.Success("value");
@@ -25,7 +27,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void FromError_WithFactoryError_CreatesErrorResult()
+    public void FromErrorCreatesAnErrorResultFromAFactoryError()
     {
         // Act
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -37,7 +39,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Value_WithErrorResult_ThrowsInvalidOperationException()
+    public void ValueThrowsInvalidOperationForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -48,7 +50,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Error_WithSuccessfulResult_ThrowsInvalidOperationException()
+    public void ErrorThrowsInvalidOperationForASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -59,7 +61,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void TryGetValue_WithSuccessfulResult_ReturnsTrueAndValue()
+    public void TryGetValueReturnsTheValueOfASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -73,7 +75,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void TryGetValue_WithErrorResult_ReturnsFalse()
+    public void TryGetValueReturnsFalseForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -87,7 +89,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Match_WithSuccessfulResult_ExecutesOnSuccess()
+    public void MatchRunsOnSuccessForASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -100,7 +102,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Match_WithErrorResult_ExecutesOnError()
+    public void MatchRunsOnErrorForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.Conflict("Already exists.");
@@ -113,7 +115,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Map_WithSuccessfulResult_TransformsValue()
+    public void MapTransformsTheValueOfASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -126,7 +128,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Map_WithErrorResult_PropagatesErrorWithoutCallingMap()
+    public void MapDoesNotCallTheMapperForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -145,7 +147,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Then_WithSuccessfulResult_ReturnsNextResult()
+    public void ThenReturnsTheNextResultForASuccessfulResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -158,7 +160,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Then_WithErrorResult_PropagatesErrorWithoutCallingNext()
+    public void ThenDoesNotCallNextForAnErrorResult()
     {
         // Arrange
         Result<string> result = Result.NotFound("Todo item was not found.");
@@ -177,7 +179,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Then_WithNextReturningResult_ReturnsNextResult()
+    public void ThenWithANextThatReturnsAResultReturnsTheNextResult()
     {
         // Arrange
         Result<string> result = "value";
@@ -190,7 +192,7 @@ public class ResultOfTTests
     }
 
     [Fact]
-    public void Then_WithErrorResultAndNextReturningResult_PropagatesError()
+    public void ThenWithANextThatReturnsAResultPropagatesTheError()
     {
         // Arrange
         Result<string> result = Result.Forbidden("Access denied.");

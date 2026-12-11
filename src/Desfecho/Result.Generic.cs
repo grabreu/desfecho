@@ -17,9 +17,20 @@ public sealed class Result<TValue> : Result
 
     public TValue Value => IsSuccess ? _value! : throw new InvalidOperationException("Result is an error; there is no value.");
 
-    public static implicit operator Result<TValue>(TValue value) => new(value);
-    public static implicit operator Result<TValue>(Error error) => new(new ErrorList([error]));
-    public static implicit operator Result<TValue>(ErrorList errors) => new(errors);
+    public static implicit operator Result<TValue>(TValue value)
+    {
+        return new(value);
+    }
+
+    public static implicit operator Result<TValue>(Error error)
+    {
+        return new(new ErrorList([error]));
+    }
+
+    public static implicit operator Result<TValue>(ErrorList errors)
+    {
+        return new(errors);
+    }
 
     public bool TryGetValue([MaybeNullWhen(false)] out TValue value)
     {

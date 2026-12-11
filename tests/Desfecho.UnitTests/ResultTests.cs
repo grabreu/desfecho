@@ -1,9 +1,11 @@
+using Shouldly;
+
 namespace Desfecho.UnitTests;
 
 public class ResultTests
 {
     [Fact]
-    public void Success_CreatesSuccessfulResult()
+    public void SuccessCreatesASuccessfulResult()
     {
         // Act
         var result = Result.Success();
@@ -14,7 +16,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void FromError_WithError_CreatesErrorResult()
+    public void FromErrorCreatesAnErrorResult()
     {
         // Act
         Result result = Result.NotFound("Todo item was not found.");
@@ -27,7 +29,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void FromErrorList_WithErrors_CreatesErrorResultWithAllErrors()
+    public void FromErrorListCreatesAnErrorResultWithAllTheErrors()
     {
         // Arrange
         var errorList = Result.Invalid(new Dictionary<string, string[]> { ["Name"] = ["Required.", "Too long."] });
@@ -41,7 +43,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void Errors_WithSuccessfulResult_ThrowsInvalidOperationException()
+    public void ErrorsThrowsInvalidOperationForASuccessfulResult()
     {
         // Arrange
         var result = Result.Success();
@@ -52,7 +54,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void Error_WithSuccessfulResult_ThrowsInvalidOperationException()
+    public void ErrorThrowsInvalidOperationForASuccessfulResult()
     {
         // Arrange
         var result = Result.Success();
@@ -62,7 +64,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void TryGetErrors_WithErrorResult_ReturnsTrueAndErrors()
+    public void TryGetErrorsReturnsTheErrorsOfAnErrorResult()
     {
         // Arrange
         Result result = Result.Conflict("Already exists.");
@@ -76,7 +78,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void TryGetErrors_WithSuccessfulResult_ReturnsFalse()
+    public void TryGetErrorsReturnsFalseForASuccessfulResult()
     {
         // Act
         var found = Result.Success().TryGetErrors(out var errors);
@@ -87,7 +89,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void Match_WithSuccessfulResult_ExecutesOnSuccess()
+    public void MatchRunsOnSuccessForASuccessfulResult()
     {
         // Act
         var matchResult = Result.Success().Match(() => "success", _ => "error");
@@ -97,7 +99,7 @@ public class ResultTests
     }
 
     [Fact]
-    public void Match_WithErrorResult_ExecutesOnError()
+    public void MatchRunsOnErrorForAnErrorResult()
     {
         // Arrange
         Result result = Result.Forbidden("Access denied.");
