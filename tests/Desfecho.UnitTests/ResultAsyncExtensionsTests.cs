@@ -1,9 +1,11 @@
+using Shouldly;
+
 namespace Desfecho.UnitTests;
 
 public class ResultAsyncExtensionsTests
 {
     [Fact]
-    public async Task Map_WithTaskOfSuccessfulResult_TransformsValue()
+    public async Task MapTransformsTheValueOfATaskOfASuccessfulResult()
     {
         // Arrange
         var result = Task.FromResult<Result<string>>("value");
@@ -16,7 +18,7 @@ public class ResultAsyncExtensionsTests
     }
 
     [Fact]
-    public async Task Map_WithTaskOfErrorResult_PropagatesErrorWithoutCallingMap()
+    public async Task MapDoesNotCallTheMapperForATaskOfAnErrorResult()
     {
         // Arrange
         var result = Task.FromResult<Result<string>>(Result.NotFound("Todo item was not found."));
@@ -35,7 +37,7 @@ public class ResultAsyncExtensionsTests
     }
 
     [Fact]
-    public async Task Map_WithValueTaskOfSuccessfulResult_TransformsValue()
+    public async Task MapTransformsTheValueOfAValueTaskOfASuccessfulResult()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>("value");
@@ -48,7 +50,7 @@ public class ResultAsyncExtensionsTests
     }
 
     [Fact]
-    public async Task Map_WithValueTaskOfErrorResult_PropagatesErrorWithoutCallingMap()
+    public async Task MapDoesNotCallTheMapperForAValueTaskOfAnErrorResult()
     {
         // Arrange
         var result = ValueTask.FromResult<Result<string>>(Result.NotFound("Todo item was not found."));

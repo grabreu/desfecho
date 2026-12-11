@@ -1,9 +1,11 @@
+using Shouldly;
+
 namespace Desfecho.UnitTests;
 
 public class ErrorListTests
 {
     [Fact]
-    public void Constructor_WithErrors_SetsItems()
+    public void ConstructorKeepsTheErrors()
     {
         // Arrange
         Error[] errors = [Result.NotFound("Not found."), Result.Conflict("Conflict.")];
@@ -16,14 +18,14 @@ public class ErrorListTests
     }
 
     [Fact]
-    public void Constructor_WithNoErrors_ThrowsArgumentException()
+    public void ConstructorWithNoErrorsThrowsAnArgumentException()
     {
         // Act & Assert
         Should.Throw<ArgumentException>(() => new ErrorList([]));
     }
 
     [Fact]
-    public void Invalid_WithFailures_CreatesOneValidationErrorPerMessage()
+    public void InvalidCreatesOneValidationErrorPerMessage()
     {
         // Arrange
         IDictionary<string, string[]> failures = new Dictionary<string, string[]>
@@ -45,7 +47,7 @@ public class ErrorListTests
     }
 
     [Fact]
-    public void Invalid_WithNoFailures_ThrowsArgumentException()
+    public void InvalidWithNoFailuresThrowsAnArgumentException()
     {
         // Act & Assert
         Should.Throw<ArgumentException>(() => Result.Invalid([]));

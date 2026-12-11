@@ -1,9 +1,11 @@
+using Shouldly;
+
 namespace Desfecho.UnitTests;
 
 public class ErrorTests
 {
     [Fact]
-    public void Constructor_WithValidData_SetsExpectedProperties()
+    public void ConstructorSetsTheProperties()
     {
         // Act
         var error = new Error(ErrorType.NotFound, "Todo item was not found.");
@@ -15,7 +17,7 @@ public class ErrorTests
     }
 
     [Fact]
-    public void Invalid_WithPropertyAndDescription_CreatesValidationError()
+    public void InvalidCreatesAValidationErrorForAProperty()
     {
         // Act
         var error = Result.Invalid("Title", "Title is required.");
@@ -32,7 +34,7 @@ public class ErrorTests
     [InlineData(ErrorType.NotFound)]
     [InlineData(ErrorType.Conflict)]
     [InlineData(ErrorType.Failure)]
-    public void Factory_WithDescription_CreatesErrorOfMatchingType(ErrorType type)
+    public void FactoriesCreateAnErrorOfTheMatchingType(ErrorType type)
     {
         // Act
         var error = type switch

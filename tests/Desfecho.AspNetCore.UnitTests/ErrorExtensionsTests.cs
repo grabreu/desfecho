@@ -1,9 +1,13 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Shouldly;
+
 namespace Desfecho.AspNetCore.UnitTests;
 
 public class ErrorExtensionsTests
 {
     [Fact]
-    public void ToProblem_WithValidationErrors_ReturnsValidationProblem()
+    public void ToProblemReturnsAValidationProblemForValidationErrors()
     {
         // Arrange
         var errors = Result.Invalid(new Dictionary<string, string[]>
@@ -32,7 +36,7 @@ public class ErrorExtensionsTests
     [InlineData(ErrorType.NotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorType.Conflict, StatusCodes.Status409Conflict)]
     [InlineData(ErrorType.Failure, StatusCodes.Status500InternalServerError)]
-    public void ToProblem_WithError_ReturnsExpectedStatusCode(ErrorType errorType, int expectedStatusCode)
+    public void ToProblemMapsTheErrorTypeToTheStatusCode(ErrorType errorType, int expectedStatusCode)
     {
         // Arrange
         var error = new Error(errorType, "Error description.");
@@ -46,7 +50,7 @@ public class ErrorExtensionsTests
     }
 
     [Fact]
-    public void ToProblem_WithNonValidationError_ReturnsDetailFromDescription()
+    public void ToProblemUsesTheDescriptionAsTheDetailForANonValidationError()
     {
         // Act
         var apiResult = Result.NotFound("Todo item was not found.").ToProblem();
@@ -56,7 +60,7 @@ public class ErrorExtensionsTests
     }
 
     [Fact]
-    public void ToProblem_WithMixedErrors_ReturnsProblemForFirstError()
+    public void ToProblemDescribesTheFirstErrorWhenTheErrorsAreMixed()
     {
         // Arrange
         IReadOnlyList<Error> errors = [Result.Conflict("Conflict."), Result.Invalid("Name", "Name is required.")];
@@ -69,7 +73,7 @@ public class ErrorExtensionsTests
     }
 
     [Fact]
-    public void ToProblem_WithUnknownErrorType_ReturnsInternalServerError()
+    public void ToProblemReturnsInternalServerErrorForAnUnknownErrorType()
     {
         // Act
         var apiResult = new Error((ErrorType)(-1), "Error description.").ToProblem();

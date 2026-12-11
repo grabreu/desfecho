@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http;
+
 namespace Desfecho;
 
 public static class ErrorExtensions
@@ -14,12 +16,9 @@ public static class ErrorExtensions
     {
         public IResult ToProblem()
         {
-            if (errors.All(error => error.Type == ErrorType.Validation))
-            {
-                return ValidationProblem(errors);
-            }
-
-            return Problem(errors[0]);
+            return errors.All(error => error.Type == ErrorType.Validation)
+                ? ValidationProblem(errors)
+                : Problem(errors[0]);
         }
     }
 
