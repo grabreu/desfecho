@@ -1,6 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vs/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# .NET
 bin/
 obj/
-.vs/
-.idea/
 *.user
-*.suo
+TestResults/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# AI agents (local only)
+.claude/settings.local.json
+CLAUDE.local.md
