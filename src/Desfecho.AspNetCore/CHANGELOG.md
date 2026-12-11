@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/grabreu/desfecho/compare/Desfecho.AspNetCore-v2.1.0...Desfecho.AspNetCore-v2.2.0) (2026-12-11)
+
+
+### Features
+
+* add ToAccepted to minimal API result extensions ([#29](https://github.com/grabreu/desfecho/issues/29)) ([a1827d7](https://github.com/grabreu/desfecho/commit/a1827d7dbcc81bd0c3b9c9dc079ccff598870af1))
+
 ## [2.1.0](https://github.com/grabreu/desfecho/compare/Desfecho.AspNetCore-v2.0.0...Desfecho.AspNetCore-v2.1.0) (2026-10-06)
 
 
