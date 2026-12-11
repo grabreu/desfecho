@@ -232,4 +232,68 @@ public class ResultExtensionsTests
         // Assert
         apiResult.ShouldBeOfType<Ok<int>>().Value.ShouldBe(5);
     }
+
+    [Fact]
+    public void ToAcceptedReturnsAcceptedForASuccessfulResult()
+    {
+        // Act
+        var apiResult = Result.Success().ToAccepted();
+
+        // Assert
+        var accepted = apiResult.ShouldBeOfType<Accepted>();
+        accepted.StatusCode.ShouldBe(StatusCodes.Status202Accepted);
+    }
+
+    [Fact]
+    public void ToAcceptedReturnsAcceptedForASuccessfulResultOfAValue()
+    {
+        // Arrange
+        Result<string> result = "value";
+
+        // Act
+        var apiResult = result.ToAccepted();
+
+        // Assert
+        apiResult.ShouldBeOfType<Accepted>();
+    }
+
+    [Fact]
+    public void ToAcceptedReturnsProblemForAnErrorResult()
+    {
+        // Arrange
+        Result result = Result.Invalid("Name", "Name is required.");
+
+        // Act
+        var apiResult = result.ToAccepted();
+
+        // Assert
+        var problemDetails = apiResult.ShouldBeOfType<ProblemHttpResult>();
+        problemDetails.StatusCode.ShouldBe(StatusCodes.Status400BadRequest);
+    }
+
+    [Fact]
+    public async Task ToAcceptedReturnsAcceptedForATaskOfAResult()
+    {
+        // Arrange
+        var result = Task.FromResult(Result.Success());
+
+        // Act
+        var apiResult = await result.ToAccepted();
+
+        // Assert
+        apiResult.ShouldBeOfType<Accepted>();
+    }
+
+    [Fact]
+    public async Task ToAcceptedReturnsAcceptedForAValueTaskOfAResult()
+    {
+        // Arrange
+        var result = ValueTask.FromResult(Result.Success());
+
+        // Act
+        var apiResult = await result.ToAccepted();
+
+        // Assert
+        apiResult.ShouldBeOfType<Accepted>();
+    }
 }

@@ -29,6 +29,13 @@ public static class ResultExtensions
                 () => Results.NoContent(),
                 errors => errors.ToProblem());
         }
+
+        public IResult ToAccepted()
+        {
+            return result.Match(
+                () => Results.Accepted(),
+                errors => errors.ToProblem());
+        }
     }
 
     // Task and ValueTask receivers use classic extension methods: CA2012 flags
@@ -49,6 +56,12 @@ public static class ResultExtensions
         return (await result).ToNoContent();
     }
 
+    public static async Task<IResult> ToAccepted<TResult>(this Task<TResult> result)
+        where TResult : Result
+    {
+        return (await result).ToAccepted();
+    }
+
     public static async ValueTask<IResult> ToOk<T>(this ValueTask<Result<T>> result)
     {
         return (await result).ToOk();
@@ -63,5 +76,11 @@ public static class ResultExtensions
         where TResult : Result
     {
         return (await result).ToNoContent();
+    }
+
+    public static async ValueTask<IResult> ToAccepted<TResult>(this ValueTask<TResult> result)
+        where TResult : Result
+    {
+        return (await result).ToAccepted();
     }
 }
