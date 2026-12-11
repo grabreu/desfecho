@@ -1,6 +1,6 @@
 # Contributing
 
-This is a personal project, but contributions are welcome.
+This is a personal project, but contributions are welcome. Issues are off: open a pull request.
 
 ## Commits
 
@@ -24,3 +24,5 @@ Examples: `feat/result-bind`, `fix/error-type-conflict`
 - All changes land on `main` through a PR, no direct pushes.
 - Squash merge only; the PR title becomes the commit title.
 - No required approvals (single maintainer), but CI checks must pass before merging.
+- Run the checks in [Commands](README.md#commands) first.
+- New public types and methods need tests in `tests/`.
